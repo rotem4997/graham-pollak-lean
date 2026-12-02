@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Graham-Pollak theorem"
+  description: >-
+    A Lean 4 proof of the Graham-Pollak theorem: the edges of the complete graph K_n can be partitioned into n - 1 complete bipartite subgraphs and no fewer, so its biclique partition number is n - 1.
+  authors:
+    - "Rotem Ashkenazi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Rotem Ashkenazi"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C50"]
+
+sources:
+  - title: "On the addressing problem for loop switching"
+    authors:
+      - "Ronald L. Graham"
+      - "Henry O. Pollak"
+    id: "doi:10.1002/j.1538-7305.1971.tb02618.x"
+    type: "article"
+    location: "Bell System Tech. J. 50 (1971), 2495-2519"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Google DeepMind formal-conjectures: FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "background"
+    note: "The definitions and theorem statement in Challenge.lean are copied verbatim from this file, so that the formal-conjectures entry can link to this registration."
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The Challenge states bp(K_n) = n - 1 for every natural number n (both the lower bound and the star construction). Generalisations such as the Alon-Saks-Seymour question are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: "AI agent wrote and repaired the Lean proof under human direction, checking every step with lake build; the human chose the problem, reviewed the statement and published the result."
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "subscription-based"
+        hardware: "API-only"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: "The proof was produced with an AI agent and checked by Lean, Comparator and independent kernels. The human submitter selected the result, audited the Challenge statement against the published theorem and the formal-conjectures statement, and is responsible for the submission."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "The submitter compared the Challenge statement with the cited source and with the formal-conjectures statement. No independent human expert has reviewed the formalization."
+
+alignment:
+  namespace: "AlonSaksSeymourConjecture"
+  statements:
+    - source: "Graham-Pollak theorem (1971)"
+      lean: "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.graham_pollak"
+      module: "Challenge"
+      status: "proved"
+      note: "Same name and statement as the formal-conjectures declaration; proved in Solution.lean."
+
+acknowledgements: "Mathlib; Google DeepMind formal-conjectures for the statement and definitions; Palomar template."

@@ -1,4 +1,7 @@
-import FormalConjectures.Wikipedia.AlonSaksSeymourConjecture
+module
+
+public import GrahamPollakLean.Defs
+public import Mathlib
 
 /-!
 # The Graham–Pollak theorem
@@ -31,6 +34,8 @@ repository (`FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean`).
 * M. Aigner and G. M. Ziegler, *Proofs from THE BOOK*, chapter on three famous theorems on
   finite sets.
 -/
+
+@[expose] public section
 
 open SimpleGraph Finset AlonSaksSeymourConjecture
 
@@ -139,7 +144,5 @@ theorem bicliquePartitionNumber_completeGraph (n : ℕ) :
   · exact le_csInf ⟨_, _, _, isBicliquePartition_stars n⟩ fun k ⟨_, _, h⟩ =>
       le_of_isBicliquePartition h
 
-example : type_of% @alon_saks_seymour_conjecture.variants.graham_pollak :=
-  @bicliquePartitionNumber_completeGraph
 
 end GrahamPollak
